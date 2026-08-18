@@ -7,6 +7,7 @@ import { songType } from "./types/songType.js";
 import DisplayEnd from "./components/DisplayEnd/";
 import Image from "next/image";
 import Menu from "./components/Menu";
+import { shuffleSongs } from "./utils/shuffleSongs.ts";
 
 export default function Home() {
   const [currentSongIndex, setCurrenSongIndex] = useState<number>(0);
@@ -20,7 +21,7 @@ export default function Home() {
 
   const handleClick = () => {
     if (clickCount === 0) {
-      const newSongList = [...songList].sort(() => Math.random() - 0.5);
+      const newSongList = shuffleSongs(songList);
       setRandomSongList(newSongList);
     }
 
